@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Atividades de Revisao</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: #f5f5f3;
+      color: #1a1a1a;
+      min-height: 100vh;
+      padding: 2.5rem 1rem;
+    }
+
+    header {
+      max-width: 680px;
+      margin: 0 auto 2.5rem;
+    }
+
+    header p {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #888;
+      margin-bottom: 6px;
+    }
+
+    header h1 {
+      font-size: 26px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: #111;
+    }
+
+    .exercises {
+      max-width: 680px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid #e0e0dc;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .card-header {
+      padding: 1rem 1.25rem 0.75rem;
+      border-bottom: 1px solid #ebebeb;
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .num-badge {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #aaa;
+    }
+
+    .card-header h2 {
+      font-size: 14px;
+      font-weight: 600;
+      color: #333;
+    }
+
+    .code-section {
+      background: #fafaf8;
+      border-bottom: 1px solid #ebebeb;
+      padding: 1rem 1.25rem;
+      overflow-x: auto;
+    }
+
+    pre {
+      font-family: 'Fira Code', 'Courier New', monospace;
+      font-size: 13px;
+      line-height: 1.75;
+      color: #2a2a2a;
+      white-space: pre;
+    }
+
+    .kw  { color: #7058d4; font-weight: 500; }
+    .fn  { color: #1a8c68; }
+    .str { color: #b06a00; }
+    .num { color: #cc4425; }
+
+    .demo-section {
+      padding: 1rem 1.25rem;
+    }
+
+    .demo-label {
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #aaa;
+      margin-bottom: 10px;
+    }
+
+    .input-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    input[type="number"] {
+      width: 100px;
+      padding: 7px 10px;
+      font-size: 14px;
+      font-family: 'Fira Code', 'Courier New', monospace;
+      border: 1px solid #ddd;
+      border-radius: 7px;
+      background: #fafaf8;
+      color: #1a1a1a;
+      outline: none;
+      transition: border-color 0.15s;
+      -moz-appearance: textfield;
+    }
+
+    input[type="number"]::-webkit-outer-spin-button,
+    input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; }
+
+    input[type="number"]:focus { border-color: #888; }
+
+    button {
+      padding: 7px 16px;
+      font-size: 13px;
+      font-family: inherit;
+      font-weight: 500;
+      border: 1px solid #d0d0cc;
+      border-radius: 7px;
+      background: #fff;
+      color: #333;
+      cursor: pointer;
+      transition: background 0.12s, border-color 0.12s;
+    }
+
+    button:hover { background: #f5f5f3; border-color: #bbb; }
+    button:active { transform: scale(0.98); }
+
+    .result {
+      margin-top: 10px;
+      min-height: 28px;
+      font-size: 13px;
+      font-family: 'Fira Code', 'Courier New', monospace;
+      color: #555;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 5px;
+      font-weight: 600;
+      font-size: 13px;
+    }
+
+    .tag-pos   { background: #e6f4ee; color: #1a6e46; }
+    .tag-neg   { background: #fceaea; color: #a32222; }
+    .tag-zero  { background: #eef0f4; color: #3a5070; }
+    .tag-par   { background: #e8effe; color: #2648a0; }
+    .tag-imp   { background: #fff4e5; color: #8a4f00; }
+    .tag-med   { background: #f0ecfe; color: #5430b0; }
+
+    @media (max-width: 480px) {
+      header h1 { font-size: 20px; }
+      pre { font-size: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <p>Python - revisao</p>
+  <h1>Atividades de revisao</h1>
+</header>
+
+<div class="exercises">
+
+  <!-- Exercicio 1 -->
+  <div class="card">
+    <div class="card-header">
+      <span class="num-badge">01</span>
+      <h2>Positivo, negativo ou zero</h2>
+    </div>
+    <div class="code-section">
+      <pre><span class="kw">def</span> <span class="fn">classificar_numero</span>(numero):
+    <span class="kw">if</span> numero > <span class="num">0</span>:
+        <span class="kw">return</span> <span class="str">"Positivo"</span>
+    <span class="kw">elif</span> numero < <span class="num">0</span>:
+        <span class="kw">return</span> <span class="str">"Negativo"</span>
+    <span class="kw">else</span>:
+        <span class="kw">return</span> <span class="str">"Zero"</span></pre>
+    </div>
+    <div class="demo-section">
+      <p class="demo-label">Teste aqui</p>
+      <div class="input-row">
+        <input type="number" id="ex1-input" placeholder="ex: -7">
+        <button onclick="testar1()">Executar</button>
+      </div>
+      <div class="result" id="ex1-result"></div>
+    </div>
+  </div>
+
+  <!-- Exercicio 2 -->
+  <div class="card">
+    <div class="card-header">
+      <span class="num-badge">02</span>
+      <h2>Par ou impar</h2>
+    </div>
+    <div class="code-section">
+      <pre><span class="kw">def</span> <span class="fn">par_ou_impar</span>(numero):
+    <span class="kw">if</span> numero % <span class="num">2</span> == <span class="num">0</span>:
+        <span class="kw">return</span> <span class="str">"Par"</span>
+    <span class="kw">else</span>:
+        <span class="kw">return</span> <span class="str">"Impar"</span></pre>
+    </div>
+    <div class="demo-section">
+      <p class="demo-label">Teste aqui</p>
+      <div class="input-row">
+        <input type="number" id="ex2-input" placeholder="ex: 4">
+        <button onclick="testar2()">Executar</button>
+      </div>
+      <div class="result" id="ex2-result"></div>
+    </div>
+  </div>
+
+  <!-- Exercicio 3 -->
+  <div class="card">
+    <div class="card-header">
+      <span class="num-badge">03</span>
+      <h2>Media entre dois valores</h2>
+    </div>
+    <div class="code-section">
+      <pre><span class="kw">def</span> <span class="fn">calcular_media</span>(a, b):
+    <span class="kw">return</span> (a + b) / <span class="num">2</span></pre>
+    </div>
+    <div class="demo-section">
+      <p class="demo-label">Teste aqui</p>
+      <div class="input-row">
+        <input type="number" id="ex3-a" placeholder="valor a">
+        <input type="number" id="ex3-b" placeholder="valor b">
+        <button onclick="testar3()">Executar</button>
+      </div>
+      <div class="result" id="ex3-result"></div>
+    </div>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
